@@ -86,7 +86,10 @@ def _put_trans_data(transCmd, parameters, data, noPad=False):
     if len(data):
         padLen = 0 if noPad else (4 - offset % 4 ) % 4
         transCmd['Parameters']['DataOffset'] = offset + padLen
-        transData += (b'\x00' * padLen) + str.encode(data)
+        if isinstance(data, str):
+            transData += (b'\x00' * padLen) + data.encode()
+        else:
+            transData += (b'\x00' * padLen) + data
 
     transCmd['Data'] = transData
 
